@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Predictor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🏠 House Price Predictor</h1>
+            <p>Get an instant estimate of your house value using machine learning</p>
+        </header>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2>Enter Property Details</h2>
+                <form id="predictionForm" class="prediction-form">
+                    <!-- Basic Information Section -->
+                    <h3>📝 Basic Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="MSZoning">Zoning:</label>
+                            <select id="MSZoning" name="MSZoning">
+                                <option value="RL" selected>Residential Low Density</option>
+                                <option value="RM">Residential Medium Density</option>
+                                <option value="C">Commercial</option>
+                                <option value="FV">Floating Village</option>
+                                <option value="RH">Residential High Density</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="LotFrontage">Lot Frontage (ft):</label>
+                            <input type="number" id="LotFrontage" name="LotFrontage" value="70" min="0" max="200">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="LotArea">Lot Area (sq ft):</label>
+                            <input type="number" id="LotArea" name="LotArea" value="10000" min="1000" max="50000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Street">Street Type:</label>
+                            <select id="Street" name="Street">
+                                <option value="Pave" selected>Paved</option>
+                                <option value="Grvl">Gravel</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="LotShape">Lot Shape:</label>
+                            <select id="LotShape" name="LotShape">
+                                <option value="Reg" selected>Regular</option>
+                                <option value="IR1">Slightly Irregular</option>
+                                <option value="IR2">Moderately Irregular</option>
+                                <option value="IR3">Irregular</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="LandContour">Land Contour:</label>
+                            <select id="LandContour" name="LandContour">
+                                <option value="Lvl" selected>Level</option>
+                                <option value="Bnk">Banked</option>
+                                <option value="HLS">Hillside</option>
+                                <option value="Low">Depression</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Utilities">Utilities:</label>
+                            <select id="Utilities" name="Utilities">
+                                <option value="AllPub" selected>All Public Utilities</option>
+                                <option value="NoSewr">Electricity & Gas Only</option>
+                                <option value="NoSeWa">Electricity Only</option>
+                                <option value="ELO">Electricity Only</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="PavedDrive">Paved Driveway:</label>
+                            <select id="PavedDrive" name="PavedDrive">
+                                <option value="Y" selected>Yes</option>
+                                <option value="P">Partial</option>
+                                <option value="N">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- House Characteristics Section -->
+                    <h3>🏡 House Characteristics</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="OverallQual">Overall Quality (1-10):</label>
+                            <input type="number" id="OverallQual" name="OverallQual" min="1" max="10" value="5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="OverallCond">Overall Condition (1-10):</label>
+                            <input type="number" id="OverallCond" name="OverallCond" min="1" max="10" value="5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="YearBuilt">Year Built:</label>
+                            <input type="number" id="YearBuilt" name="YearBuilt" value="2000" min="1870" max="2025" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="YearRemodAdd">Remodel Year:</label>
+                            <input type="number" id="YearRemodAdd" name="YearRemodAdd" value="2000" min="1870" max="2025">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="BldgType">Building Type:</label>
+                            <select id="BldgType" name="BldgType">
+                                <option value="1Fam" selected>Single Family</option>
+                                <option value="2FmCon">Two Family Conversion</option>
+                                <option value="Duplx">Duplex</option>
+                                <option value="TwnhsE">Townhouse End</option>
+                                <option value="TwnhsI">Townhouse Inside</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="HouseStyle">House Style:</label>
+                            <select id="HouseStyle" name="HouseStyle">
+                                <option value="1Story" selected>One Story</option>
+                                <option value="1.5Fin">One and Half Story Finished</option>
+                                <option value="1.5Unf">One and Half Story Unfinished</option>
+                                <option value="2Story">Two Story</option>
+                                <option value="2.5Fin">Two and Half Story Finished</option>
+                                <option value="2.5Unf">Two and Half Story Unfinished</option>
+                                <option value="SFoyer">Split Foyer</option>
+                                <option value="SLvl">Split Level</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Square Footage Section -->
+                    <h3>📏 Square Footage</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="GrLivArea">Living Area (sq ft):</label>
+                            <input type="number" id="GrLivArea" name="GrLivArea" value="1500" min="500" max="5000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="TotalBsmtSF">Basement Area (sq ft):</label>
+                            <input type="number" id="TotalBsmtSF" name="TotalBsmtSF" value="0" min="0" max="3000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="1stFlrSF">1st Floor Area (sq ft):</label>
+                            <input type="number" id="1stFlrSF" name="1stFlrSF" value="1000" min="500" max="3000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="2ndFlrSF">2nd Floor Area (sq ft):</label>
+                            <input type="number" id="2ndFlrSF" name="2ndFlrSF" value="500" min="0" max="2000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="LowQualFinSF">Low Quality Finished Area (sq ft):</label>
+                            <input type="number" id="LowQualFinSF" name="LowQualFinSF" value="0" min="0" max="1000">
+                        </div>
+                    </div>
+
+                    <!-- Rooms & Bathrooms Section -->
+                    <h3>🚪 Rooms & Bathrooms</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="BedroomAbvGr">Bedrooms:</label>
+                            <input type="number" id="BedroomAbvGr" name="BedroomAbvGr" value="3" min="0" max="8" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="TotRmsAbvGrd">Total Rooms:</label>
+                            <input type="number" id="TotRmsAbvGrd" name="TotRmsAbvGrd" value="6" min="2" max="15" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="FullBath">Full Bathrooms:</label>
+                            <input type="number" id="FullBath" name="FullBath" value="2" min="0" max="4" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="HalfBath">Half Bathrooms:</label>
+                            <input type="number" id="HalfBath" name="HalfBath" value="1" min="0" max="2">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="KitchenAbvGr">Kitchens:</label>
+                            <input type="number" id="KitchenAbvGr" name="KitchenAbvGr" value="1" min="0" max="3">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Fireplaces">Fireplaces:</label>
+                            <input type="number" id="Fireplaces" name="Fireplaces" value="0" min="0" max="3">
+                        </div>
+                    </div>
+
+                    <!-- Garage Section -->
+                    <h3>🚗 Garage</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="GarageCars">Garage Cars:</label>
+                            <input type="number" id="GarageCars" name="GarageCars" value="2" min="0" max="4" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="GarageArea">Garage Area (sq ft):</label>
+                            <input type="number" id="GarageArea" name="GarageArea" value="400" min="0" max="1500">
+                        </div>
+                    </div>
+
+                    <!-- Quality Ratings Section -->
+                    <h3>⭐ Quality Ratings</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="KitchenQual">Kitchen Quality:</label>
+                            <select id="KitchenQual" name="KitchenQual">
+                                <option value="Ex">Excellent</option>
+                                <option value="Gd" selected>Good</option>
+                                <option value="TA">Average</option>
+                                <option value="Fa">Fair</option>
+                                <option value="Po">Poor</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="FireplaceQu">Fireplace Quality:</label>
+                            <select id="FireplaceQu" name="FireplaceQu">
+                                <option value="None" selected>No Fireplace</option>
+                                <option value="Ex">Excellent</option>
+                                <option value="Gd">Good</option>
+                                <option value="TA">Average</option>
+                                <option value="Fa">Fair</option>
+                                <option value="Po">Poor</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="CentralAir">Central Air:</label>
+                            <select id="CentralAir" name="CentralAir">
+                                <option value="Y" selected>Yes</option>
+                                <option value="N">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="predict-button">
+                        <button type="submit" id="predictBtn">
+                            Predict Price
+                        </button>
+                    </div>
+                </form>
+
+                <div id="errorMessage" class="error-message"></div>
+            </div>
+
+            <div class="result-section">
+                <h2>💰 Prediction Result</h2>
+                <div id="predictionResult" class="prediction-card">
+                    <div class="prediction-main">
+                        <h3>Estimated Value</h3>
+                        <div id="predictedPrice" class="price"></div>
+                        <div id="confidence" class="confidence"></div>
+                    </div>
+                    
+                    <div class="model-comparison">
+                        <h4>Model Breakdown:</h4>
+                        <div class="model-result">
+                            <span>Random Forest:</span>
+                            <span id="rfPrediction"></span>
+                        </div>
+                        <div class="model-result">
+                            <span>Gradient Boosting:</span>
+                            <span id="gbrPrediction"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-note">
+                        <p>💡 This estimate is based on ensemble learning combining both models for improved accuracy.</p>
+                    </div>
+                </div>
+
+                <div id="loadingSpinner" class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Analyzing property details...</p>
+                </div>
+
+                <div id="welcomeMessage" class="welcome-message">
+                    <h3>Welcome!</h3>
+                    <p>Fill out the form with your property details and click "Predict Price" to get an instant valuation.</p>
+                    <div class="feature-list">
+                        <div class="feature">
+                            <span class="icon">🤖</span>
+                            <span>Powered by Machine Learning</span>
+                        </div>
+                        <div class="feature">
+                            <span class="icon">⚡</span>
+                            <span>Instant Results</span>
+                        </div>
+                        <div class="feature">
+                            <span class="icon">🎯</span>
+                            <span>Accurate Predictions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2024 House Price Predictor. Built with ensemble machine learning models.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
